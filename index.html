@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Father's Day R4 — 9x16</title>
+<style>
+  body { background:#111; color:#eee; font:14px -apple-system,sans-serif; margin:0; padding:24px; }
+  h1 { font-weight:500; margin:0 0 20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; }
+  .card { background:#1a1a1a; border-radius:8px; overflow:hidden; }
+  .card img { width:100%; display:block; cursor:zoom-in; }
+  .card .name { padding:10px 12px; font-size:12px; color:#aaa; word-break:break-all; }
+  dialog { border:0; background:transparent; padding:0; max-width:95vw; max-height:95vh; }
+  dialog::backdrop { background:rgba(0,0,0,.9); }
+  dialog img { max-width:95vw; max-height:95vh; display:block; }
+</style></head><body>
+<h1>Father's Day Round 4 — 9x16 (15 files)</h1>
+<div class="grid" id="g"></div>
+<dialog id="d"><img id="di"></dialog>
+<script>
+  const files = ["005_last-minute-luxury__annotated-lifestyle_9x16.png","01_father_daughter_hug_clubs_bg_9x16.png","010_last-minute-luxury__ugc-whiteboard-villain_9x16.png","02_stressed_woman_phone_last_minute_9x16.png","033_hard-to-buy-for__studio-product-hero_9x16.png","042_hard-to-buy-for__ugc-whiteboard-villain_9x16.png","06_grandkids_climbing_grandad_9x16.png","129_best-dad-grandad__studio-product-hero_9x16.png","132_best-dad-grandad__specific-pain-point_9x16.png","133_best-dad-grandad__annotated-lifestyle_9x16.png","v3_a2_stressed_phone_kitchen_9x16.png","v3_b3_woman_best_dad_mug_9x16.png","v3_c2_older_white_man_70s_best_dad_ball_9x16.png","v3_d2_doorstep_handoff_9x16.png"];
+  const g = document.getElementById('g'), d = document.getElementById('d'), di = document.getElementById('di');
+  files.forEach(f => {
+    const c = document.createElement('div'); c.className='card';
+    c.innerHTML = `<img src="${f}" loading="lazy"><div class="name">${f}</div>`;
+    c.querySelector('img').onclick = () => { di.src=f; d.showModal(); };
+    g.appendChild(c);
+  });
+  d.onclick = () => d.close();
+</script>
+</body></html>
